@@ -400,8 +400,8 @@
     </div>
     <div class="kpi">
       <div class="kpi-label">Conversaciones WA</div>
-      <div class="kpi-value">44</div>
-      <div class="kpi-delta neutral">3 – 30 nov · 48% fuera de 9–18 h</div>
+      <div class="kpi-value">49</div>
+      <div class="kpi-delta neutral">1 – 30 nov · 21 de 44 fuera de 9–18 h (3–30 nov)</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Oportunidades CRM</div>
@@ -412,6 +412,10 @@
 
   <div class="highlight highlight-blue">
     <strong>Lo más importante del mes:</strong> los carruseles y los mensajes que parten de un problema concreto del cliente (cotizar sin esperar, el peso que se cobra de más) generaron las interacciones más altas por persona alcanzada. Los resultados por pieza están en la sección 2 y las decisiones propuestas para diciembre en la sección 8.
+  </div>
+
+  <div class="highlight highlight-green">
+    <strong>Lo que dice WhatsApp:</strong> en las 164 conversaciones de septiembre a diciembre, la duda más frecuente antes de cotizar es el precio (23 de las 46 conversaciones con preguntas). Además, en ninguna de las 11 solicitudes explícitas de hablar con una persona hay una respuesta escrita en Chatwoot. Detalle en la sección 6 y propuestas en las decisiones 2, 9 y 10.
   </div>
 
   <div class="highlight highlight-amber">
@@ -646,13 +650,13 @@
 <!-- ── 6. WHATSAPP ── -->
 <section id="sec-whatsapp">
   <h2 class="section-title">6. Agente WhatsApp (<span class="tip" data-tip="Chatwoot es la plataforma que centraliza todas las conversaciones de WhatsApp en una bandeja unificada, con asignación a agentes y métricas">Chatwoot</span>)</h2>
-  <p class="section-intro">Conversaciones nuevas del 3 al 30 de noviembre (hora de Chile).</p>
+  <p class="section-intro">Conversaciones nuevas del 1 al 30 de noviembre (hora de Chile). Los gráficos de actividad cubren del 3 al 30 de noviembre (44 conversaciones); más abajo, el análisis de contenido usa de septiembre al 2 de diciembre para tener una muestra mayor.</p>
 
   <div class="kpi-grid">
-    <div class="kpi"><div class="kpi-label">Conversaciones</div><div class="kpi-value">44</div><div class="kpi-delta neutral">21 de 28 días con actividad</div></div>
-    <div class="kpi"><div class="kpi-label">Fuera de horario</div><div class="kpi-value">21</div><div class="kpi-delta up">48% antes de las 9 o después de las 18 h</div></div>
+    <div class="kpi"><div class="kpi-label">Conversaciones</div><div class="kpi-value">49</div><div class="kpi-delta neutral">1 – 30 nov</div></div>
+    <div class="kpi"><div class="kpi-label">Fuera de horario</div><div class="kpi-value">21</div><div class="kpi-delta up">48% de las 44 del 3 al 30 nov, antes de las 9 o después de las 18 h</div></div>
     <div class="kpi"><div class="kpi-label">Día peak</div><div class="kpi-value">24 nov</div><div class="kpi-delta neutral">6 conversaciones</div></div>
-    <div class="kpi"><div class="kpi-label">Cierre de mes</div><div class="kpi-value">5</div><div class="kpi-delta up">30 nov, segundo mejor día</div></div>
+    <div class="kpi"><div class="kpi-label">Con mensaje de una persona</div><div class="kpi-value">2</div><div class="kpi-delta neutral">de 49; el seguimiento también ocurre por CRM y correo</div></div>
   </div>
 
   <div class="two-col">
@@ -670,6 +674,43 @@
     <strong>Atención a cualquier hora:</strong> casi la mitad de las consultas (21 de 44) llegó fuera del horario 9–18 h, y las 13 a 17 h concentran 20. El agente de WhatsApp es el primer punto de contacto a cualquier hora.
   </div>
   <p class="note">Solo 2 conversaciones figuran como «resueltas» en Chatwoot. Es muy probable que el estado no se esté actualizando al cerrar los casos; por eso no usamos ese dato como indicador. Recomendamos marcar las conversaciones al cerrarlas para medir desde diciembre.</p>
+
+  <h3 style="font-size:20px; margin:32px 0 10px;">Qué piden y qué necesitan los clientes</h3>
+  <p class="section-intro">Lectura de las 164 conversaciones de septiembre al 2 de diciembre, considerando solo los mensajes escritos por el cliente. Quedan 119 clientes reales tras excluir 24 conversaciones abandonadas (solo el saludo del botón), 19 de proveedores o forwarders que ofrecen servicios y 2 de spam. Una conversación puede pedir más de un servicio.</p>
+
+  <div class="two-col">
+    <div class="chart-wrap">
+      <div class="chart-title">Servicio que piden (conversaciones, sep – 2 dic)</div>
+      <div class="chart-inner"><canvas id="chartPedidos"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Origen, destino y carga</div>
+      <p><strong>Destino:</strong> Chile en 91 de las 104 conversaciones donde se identifica destino (25 de ellas por contexto, no por mención directa). San Antonio (12) y Santiago (13) son los más nombrados.</p>
+      <p style="margin-top:10px;"><strong>Origen:</strong> se identifica en 73 de 119. China encabeza con 23; desde Chile hay 23 consultas, entre exportaciones y traslados dentro del país.</p>
+      <p style="margin-top:10px;"><strong>Carga:</strong> 66 de 119 dicen qué transportan. Lo más frecuente: productos mixtos (19), maquinaria o equipos (13), ropa y textiles (10), juguetes (7), electrónica (5) y muebles (5).</p>
+      <p style="margin-top:10px;"><strong>Tamaño:</strong> predominan cargas pequeñas y consolidadas. Solo 8 conversaciones piden contenedor completo.</p>
+    </div>
+  </div>
+
+  <div class="highlight highlight-blue">
+    <strong>Preguntan precio antes que nada:</strong> 46 de 119 conversaciones (39%) incluyen una duda previa a cotizar. De ellas, 23 son por costo, 9 por tiempos de llegada, 7 por cómo funciona el proceso y 4 por aduana e impuestos. Al menos 5 clientes dicen que es su primera importación y necesitan orientación antes de poder dar datos. Esto apunta directo al contenido: cuánto cuesta, cuánto demora y qué se necesita para importar por primera vez.
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Cómo llegan</div>
+      <p>79 de 119 (66%) parten con un mensaje prellenado del botón de WhatsApp del sitio; 40 (34%) escriben algo propio. 42 conversaciones (35%) entregan datos completos de la carga (origen, tipo y cantidades), 56 parciales y 21 mínimos.</p>
+      <p style="margin-top:10px;">Quienes entregan datos completos ya tienen un embarque concreto. Quienes dan datos mínimos están explorando, y el agente les pide información que todavía no tienen.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Seguimiento humano visible en Chatwoot</div>
+      <p><strong>11</strong> conversaciones piden explícitamente hablar con una persona (cifra mínima, detectada por palabras clave). En <strong>ninguna</strong> hay un mensaje escrito por el equipo en el chat.</p>
+      <p style="margin-top:10px;">El agente prometió contacto del equipo en 92 conversaciones; en cerca de 8 de cada 10 no se ve ninguna acción posterior en Chatwoot. Solo 8 de las 164 conversaciones tienen un mensaje de una persona del equipo (6 en octubre y 2 en noviembre).</p>
+      <p style="margin-top:10px;">9 de 119 clientes (8%) muestran frustración, siempre por falta de respuesta o de seguimiento, no por hablar con el agente.</p>
+    </div>
+  </div>
+
+  <p class="note">Cómo leer el seguimiento: Chatwoot solo registra lo que ocurre dentro del chat. Si el equipo responde por correo, teléfono o desde el CRM (en noviembre 19 conversaciones generaron una oportunidad automática), eso no aparece aquí. Por eso hablamos de seguimiento «visible» y proponemos medirlo mejor en las decisiones 9 y 10. Las categorías salen de una lectura manual de las conversaciones y sus conteos dependen de los criterios descritos arriba.</p>
 </section>
 
 <!-- ── 7. CRM ── -->
@@ -727,7 +768,7 @@
     Evidencia: carruseles con 70.5% de interacción por alcance contra 40.5% en imágenes. La imagen del peso volumétrico fue la excepción, con el mayor alcance. <em>Medimos:</em> interacciones por alcance y compartidos por formato.</div></div>
 
   <div class="step-card"><div class="step-num">2</div><div class="step-text"><strong>Tres series de contenido con ritmo fijo</strong>
-    A) «Dato que sorprende» con una cifra (1 por semana): peso volumétrico, plazos, costos ocultos. B) «Problema + solución por WhatsApp» (1 cada 2 semanas): el tipo de mensaje con más compartidos. C) «Primera importación» (1 cada 2 semanas). Temas sugeridos por la web y el CRM: courier internacional, importación desde China y transporte terrestre internacional. <em>Medimos:</em> alcance por serie.</div></div>
+    A) «Dato que sorprende» con una cifra (1 por semana): peso volumétrico, plazos, costos ocultos. B) «Problema + solución por WhatsApp» (1 cada 2 semanas): el tipo de mensaje con más compartidos. C) «Primera importación» (1 cada 2 semanas). Temas sugeridos por las consultas de WhatsApp (precio, plazos y primera importación), la web y el CRM: cuánto cuesta y cuánto demora importar desde China, qué se necesita para importar por primera vez, courier internacional y transporte terrestre internacional. <em>Medimos:</em> alcance por serie.</div></div>
 
   <div class="step-card"><div class="step-num">3</div><div class="step-text"><strong>Una pieza por tema y por día en cada red</strong>
     Las dos piezas de «primera importación» del 26 nov quedaron bajo el alcance promedio. Repartirlas en días distintos. <em>Medimos:</em> alcance de la segunda pieza respecto a la primera.</div></div>
@@ -746,6 +787,12 @@
 
   <div class="step-card"><div class="step-num">8</div><div class="step-text"><strong>Reactivar pauta con un test corto de mensajes</strong>
     Campaña con objetivo de conversaciones de WhatsApp, usando las dos creatividades de mejor rendimiento (peso volumétrico y cotización sin formulario), dirigida a Chile y a personas de 35 a 54 años. Presupuesto diario por definir con Gabriel. <em>Medimos:</em> costo por conversación iniciada.</div></div>
+
+  <div class="step-card"><div class="step-num">9</div><div class="step-text"><strong>Acordar quién atiende cada derivación y en qué plazo</strong>
+    Hoy el agente promete contacto del equipo en menos de 24 horas hábiles, y en las solicitudes de hablar con una persona no hay respuesta visible en Chatwoot. Proponemos definir con el equipo comercial quién toma cada derivación, dónde deja registro (Chatwoot o CRM) y ajustar el mensaje del agente al plazo que sí se puede cumplir. <em>Medimos:</em> solicitudes de persona con respuesta registrada dentro del plazo acordado.</div></div>
+
+  <div class="step-card"><div class="step-num">10</div><div class="step-text"><strong>Ajustar el agente con lo aprendido de las conversaciones</strong>
+    Pedir el nombre una sola vez y después de reconocer los datos que el cliente ya entregó; evitar que aparezca «[nombre]» escrito literal; reconocer los mensajes del formulario web; no pedir código postal de origen cuando la carga viene del extranjero; y orientar a quien importa por primera vez explicando qué datos necesita y por qué. Rangos de precio referenciales solo si Grupo Borie los aprueba. <em>Medimos:</em> porcentaje de conversaciones con datos completos (hoy 42 de 119, 35%).</div></div>
 </section>
 
 <!-- ── 9. CALIDAD DEL DATO ── -->
@@ -765,11 +812,13 @@
           <tr><td>Tráfico web por país y «directo»</td><td><span class="badge badge-amber">Media-baja</span></td><td>63–65% directo y 38–43% desde Estados Unidos (Oregón, Virginia, Washington, Iowa): patrón típico de tráfico automatizado. Desde Chile hay 106 visitantes en firstcargo.cl y 36 en agenciaborie.cl.</td><td>Se usan las páginas y fuentes como tendencia, no el volumen absoluto.</td></tr>
           <tr><td>Vistas por pieza de Agencia Borie (Meta)</td><td><span class="badge badge-amber">Media</span></td><td>Las tarjetas suman Facebook e Instagram.</td><td>Para comparar piezas entre sí.</td></tr>
           <tr><td>Estados del CRM</td><td><span class="badge badge-amber">Media</span></td><td>Foto al 2 de diciembre, no al 30 de noviembre; 38 de 39 con unidad comercial por validar.</td><td>Conteos del mes, sin tasas de conversión.</td></tr>
+          <tr><td>Clasificación de conversaciones (Chatwoot, sep – 2 dic)</td><td><span class="badge badge-amber">Media</span></td><td>Lectura manual de 164 conversaciones; la separación entre abandonadas, proveedores y clientes depende del criterio y en una parte el origen o la carga no se menciona.</td><td>Para ver tendencias de temas, no como conteos exactos.</td></tr>
+          <tr><td>Seguimiento humano (Chatwoot)</td><td><span class="badge badge-amber">Media-baja</span></td><td>Solo se ve lo que ocurre dentro del chat. La atención por correo, teléfono o CRM no queda registrada ahí.</td><td>Se informa como seguimiento «visible» y se propone medirlo mejor.</td></tr>
           <tr><td>Conversaciones resueltas (Chatwoot)</td><td><span class="badge badge-red">Baja</span></td><td>Solo 2 registradas.</td><td>No se usa como indicador.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Ventanas de las fuentes: Metricool 1 nov – 1 dic (incluye 2 piezas del 1 dic); Meta Business Suite 2 nov – 1 dic; Chatwoot 3 nov – 30 nov (para este informe); CRM 1 – 30 nov.</p>
+    <p class="note">Ventanas de las fuentes: Metricool 1 nov – 1 dic (incluye 2 piezas del 1 dic); Meta Business Suite 2 nov – 1 dic; Chatwoot 1 – 30 nov para el conteo mensual, 3 – 30 nov para los gráficos de actividad y 1 sep – 2 dic para el análisis de contenido; CRM 1 – 30 nov.</p>
   </div>
 </section>
 
@@ -898,6 +947,20 @@ new Chart(document.getElementById('chartHoras'), {
   options: baseOpts({
     plugins: { legend: { display: false } },
     scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { grid: GRID, ticks: { stepSize: 1 } } }
+  })
+});
+
+// ── WA servicios pedidos (sep – 2 dic) ──
+new Chart(document.getElementById('chartPedidos'), {
+  type: 'bar',
+  data: {
+    labels: ['Marítimo','Import. genérica','Terrestre','Aéreo','Aduana','Consulta general','Exportación','Courier'],
+    datasets: [{ label: 'Conversaciones', data: [49, 41, 23, 22, 22, 20, 8, 6], backgroundColor: ORANGE, borderRadius: 4 }]
+  },
+  options: baseOpts({
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: { x: { grid: GRID }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
   })
 });
 
