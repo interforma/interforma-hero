@@ -4,6 +4,7 @@
 // enlazada desde el PDF descargable en /descargas. Eventos GA4: download_pdf, click_agendar,
 // click_whatsapp, click_email (objetivo: reunión agendada; KPI: clics a Cal.com y WhatsApp).
 const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID?.trim();
+const umamiWebsiteId = '4da687ae-5b6b-4913-897a-41fdeb6e1dcd';
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -271,6 +272,9 @@ footer a{color:var(--stone)}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {ga4Id && (
   <Fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4Id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');</script>`} />
+)}
+{umamiWebsiteId && (
+  <script defer src="https://analytics.interforma.digital/script.js" data-website-id={umamiWebsiteId} data-domains="interforma.digital,www.interforma.digital" data-exclude-search="true"></script>
 )}
 <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceLd)}></script>
 </head>

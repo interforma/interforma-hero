@@ -19,6 +19,7 @@ const { bodyClass, showFloat = true, ...seoProps } = Astro.props;
 
 const clarityId = import.meta.env.PUBLIC_CLARITY_ID || 'xwqi4gkp67';
 const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID?.trim();
+const umamiWebsiteId = '4da687ae-5b6b-4913-897a-41fdeb6e1dcd';
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -33,6 +34,9 @@ const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID?.trim();
     <!-- Google Analytics 4 -->
     {ga4Id && (
       <Fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${ga4Id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');</script>`} />
+    )}
+    {umamiWebsiteId && (
+      <script defer src="https://analytics.interforma.digital/script.js" data-website-id={umamiWebsiteId} data-domains="interforma.digital,www.interforma.digital" data-exclude-search="true"></script>
     )}
     <!-- Metricool -->
     <script is:inline>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"58027f106579c94ce15019305e28e19"})});</script>
