@@ -2,8 +2,9 @@
 import Base from '@layouts/Base.astro';
 import { site } from '@config/site';
 
-const title = `Política de privacidad — ${site.name}`;
-const description = 'Política de privacidad y tratamiento de datos personales de Interforma.';
+const title = `Politica de privacidad — ${site.name}`;
+const description = 'Politica de privacidad y tratamiento de datos personales de Interforma, conforme a la Ley 21.719 de Chile.';
+const lastUpdated = '2026-12-14';
 ---
 
 <Base
@@ -11,129 +12,199 @@ const description = 'Política de privacidad y tratamiento de datos personales d
   description={description}
   canonical={new URL('privacidad', site.url).href}
 >
-  <article class="privacy container" aria-labelledby="privacy-title">
+  <article class="legal container" aria-labelledby="privacy-title">
 
-    <!-- Aviso provisional -->
-    <div class="privacy__notice" role="note" aria-label="Aviso de contenido provisional">
-      <strong>CONTENIDO PROVISIONAL</strong> — Esta política está pendiente de revisión y aprobación legal.
-      No constituye un documento legal vigente hasta su aprobación formal.
-    </div>
-
-    <header class="privacy__header">
+    <header class="legal__header">
       <p class="eyebrow" style="margin-bottom: var(--spacing-4);">Legal</p>
-      <h1 id="privacy-title" class="privacy__title">Política de privacidad</h1>
-      <p class="privacy__meta">
-        Última actualización: <time datetime="2026-07-31">31 de julio de 2026</time>
-        &nbsp;(versión provisional)
+      <h1 id="privacy-title" class="legal__title">Politica de privacidad</h1>
+      <p class="legal__meta">
+        Ultima actualizacion: <time datetime={lastUpdated}>14 de diciembre de 2026</time>
       </p>
     </header>
 
-    <div class="privacy__body">
+    <div class="legal__body">
 
       <section aria-labelledby="privacy-s1">
         <h2 id="privacy-s1">1. Responsable del tratamiento</h2>
         <p>
-          <strong>Interforma</strong> es responsable del tratamiento de los datos personales
-          que usted proporciona a través de este sitio web
-          (<a href={site.url}>{site.url}</a>).
+          <strong>Interforma</strong> (nombre comercial; RUT pendiente de formalizacion) es
+          responsable del tratamiento de los datos personales recopilados a traves de
+          <a href={site.url}>interforma.digital</a> y de los servicios asociados, incluido
+          el portal de clientes (<code>portal.interforma.digital</code>) e Interforma Studio.
         </p>
-        {site.contactEmail && (
-          <p>
-            Contacto: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-          </p>
-        )}
+        <p>
+          Domicilio: Santiago, Chile.<br />
+          Contacto para datos personales:
+          {site.contactEmail
+            ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            : <span>correo publicado en el sitio</span>}.
+        </p>
       </section>
 
       <section aria-labelledby="privacy-s2">
-        <h2 id="privacy-s2">2. Datos que recopilamos</h2>
-        <p>Podemos recopilar los siguientes datos personales:</p>
-        <ul>
-          <li>Datos de contacto (nombre, correo electrónico, teléfono) cuando usted nos escribe.</li>
-          <li>Datos de navegación (dirección IP, páginas visitadas, tiempo en el sitio) a través de herramientas de analítica web.</li>
-          <li>Información que usted proporciona voluntariamente en el diagnóstico o formularios de contacto.</li>
-          <li>Su correo electrónico, si se inscribe en la lista de espera de Libreta de Fierros.</li>
-        </ul>
+        <h2 id="privacy-s2">2. Marco legal</h2>
+        <p>
+          Esta politica se rige por la <strong>Ley 21.719</strong> sobre Proteccion de Datos
+          Personales de Chile y sus disposiciones complementarias, asi como por la
+          legislacion aplicable en materia de comercio electronico y proteccion al consumidor.
+        </p>
+        <p>
+          Cuando el tratamiento involucre datos de personas ubicadas en la Union Europea,
+          se aplicaran ademas las disposiciones pertinentes del Reglamento General de
+          Proteccion de Datos (RGPD/GDPR).
+        </p>
       </section>
 
       <section aria-labelledby="privacy-s3">
-        <h2 id="privacy-s3">3. Finalidad del tratamiento</h2>
-        <p>Los datos recopilados se utilizan para:</p>
+        <h2 id="privacy-s3">3. Datos que recopilamos</h2>
+        <p>Recopilamos unicamente los datos necesarios para cada finalidad:</p>
+
+        <h3>3.1 Datos proporcionados por usted</h3>
         <ul>
-          <li>Responder solicitudes de contacto y diagnóstico.</li>
-          <li>Mejorar la experiencia del sitio web.</li>
-          <li>Enviar comunicaciones de servicio cuando usted las solicite.</li>
-          <li>Avisarle cuando abra la beta de Libreta de Fierros, si se inscribió en su lista de espera. Ese correo no se usa para otros fines y puede pedir que lo borremos en cualquier momento.</li>
-          <li>Cumplir con obligaciones legales aplicables.</li>
+          <li>Nombre, correo electronico y telefono cuando nos contacta por WhatsApp o formulario.</li>
+          <li>Correo electronico, si se inscribe en la lista de espera de Libreta de Fierros.</li>
+          <li>Informacion que comparte voluntariamente durante un diagnostico o consulta.</li>
         </ul>
+
+        <h3>3.2 Datos recopilados automaticamente</h3>
+        <ul>
+          <li>Datos de navegacion (paginas visitadas, duracion, dispositivo, navegador) mediante <strong>Google Analytics 4</strong> (GA4).</li>
+          <li>Mapas de calor y grabaciones de sesion anonimizadas mediante <strong>Microsoft Clarity</strong>.</li>
+          <li>Metricas de rendimiento de contenido mediante <strong>Metricool</strong>.</li>
+          <li>Direccion IP (anonimizada por GA4 por defecto) y datos de cookies tecnicas.</li>
+        </ul>
+
+        <h3>3.3 Datos de clientes autorizados</h3>
+        <p>
+          Los clientes que acceden al portal (<code>portal.interforma.digital</code>) o
+          a Interforma Studio proporcionan credenciales de acceso y datos de proyecto
+          necesarios para la prestacion del servicio contratado. Estos datos se tratan
+          conforme al contrato de servicios vigente.
+        </p>
       </section>
 
       <section aria-labelledby="privacy-s4">
-        <h2 id="privacy-s4">4. Base legal</h2>
-        <p>
-          El tratamiento de sus datos se basa en su consentimiento explícito, la ejecución
-          de un contrato de servicios, y el cumplimiento de obligaciones legales, de acuerdo
-          con la Ley N° 19.628 de Chile sobre Protección de la Vida Privada y normativas
-          aplicables.
-        </p>
+        <h2 id="privacy-s4">4. Finalidad del tratamiento</h2>
+        <ul>
+          <li>Responder solicitudes de contacto y diagnostico.</li>
+          <li>Prestar y administrar los servicios contratados.</li>
+          <li>Mejorar la experiencia del sitio web y medir su rendimiento.</li>
+          <li>Enviar comunicaciones de servicio solicitadas por usted.</li>
+          <li>Notificar la apertura de Libreta de Fierros a quienes se inscribieron (ese correo no se usa para otros fines).</li>
+          <li>Cumplir obligaciones legales y requerimientos de autoridades competentes.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="privacy-s5">
-        <h2 id="privacy-s5">5. Conservación de datos</h2>
-        <p>
-          Sus datos personales se conservarán únicamente durante el tiempo necesario para
-          cumplir con las finalidades descritas, o el tiempo exigido por la legislación
-          aplicable.
-        </p>
+        <h2 id="privacy-s5">5. Base legal del tratamiento</h2>
+        <ul>
+          <li><strong>Consentimiento:</strong> para el envio de comunicaciones y la inscripcion en listas de espera.</li>
+          <li><strong>Ejecucion de contrato:</strong> para la prestacion de servicios a clientes.</li>
+          <li><strong>Interes legitimo:</strong> para la analitica web y mejora del sitio, con medidas de anonimizacion.</li>
+          <li><strong>Obligacion legal:</strong> para cumplir requerimientos de la legislacion chilena.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="privacy-s6">
-        <h2 id="privacy-s6">6. Compartición de datos</h2>
-        <p>
-          No vendemos ni cedemos sus datos personales a terceros. Podemos compartirlos
-          con proveedores de servicios tecnológicos (analítica, comunicación) bajo
-          acuerdos de confidencialidad y únicamente para las finalidades descritas.
-        </p>
+        <h2 id="privacy-s6">6. Conservacion de datos</h2>
+        <ul>
+          <li>Datos de contacto y consultas: mientras dure la relacion comercial o hasta que solicite su eliminacion.</li>
+          <li>Lista de espera de Libreta de Fierros: hasta la notificacion de lanzamiento o hasta que solicite su baja.</li>
+          <li>Datos de analitica: se conservan en las plataformas de terceros segun sus politicas de retencion (GA4: 14 meses; Clarity: 30 dias de grabaciones).</li>
+          <li>Datos de clientes del portal y Studio: durante la vigencia del contrato y hasta 12 meses despues de su termino, salvo obligacion legal que exija un plazo mayor.</li>
+        </ul>
       </section>
 
       <section aria-labelledby="privacy-s7">
-        <h2 id="privacy-s7">7. Sus derechos</h2>
-        <p>Usted tiene derecho a:</p>
+        <h2 id="privacy-s7">7. Encargados y destinatarios</h2>
+        <p>
+          No vendemos ni cedemos sus datos personales a terceros para fines propios.
+          Compartimos datos unicamente con los siguientes proveedores de servicios
+          (encargados de tratamiento), bajo acuerdos de confidencialidad:
+        </p>
         <ul>
-          <li>Acceder a sus datos personales.</li>
-          <li>Rectificar datos inexactos.</li>
-          <li>Solicitar la eliminación de sus datos.</li>
-          <li>Oponerse al tratamiento de sus datos.</li>
-          <li>Retirar su consentimiento en cualquier momento.</li>
+          <li><strong>Google LLC</strong> — analitica (GA4), autenticacion OAuth.</li>
+          <li><strong>Microsoft Corporation</strong> — analitica de comportamiento (Clarity).</li>
+          <li><strong>Metricool</strong> — metricas de rendimiento de contenido.</li>
+          <li><strong>Vercel Inc.</strong> — alojamiento del sitio web.</li>
+          <li><strong>Supabase Inc.</strong> — base de datos del portal de clientes.</li>
+          <li><strong>Meta Platforms Inc.</strong> — integraciones de WhatsApp Business y redes sociales.</li>
         </ul>
         <p>
-          Para ejercer estos derechos, contáctenos en{' '}
-          {site.contactEmail
-            ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-            : 'nuestro correo de contacto'}.
+          Estos proveedores estan ubicados principalmente en Estados Unidos y operan
+          bajo clausulas contractuales tipo o mecanismos de transferencia reconocidos.
         </p>
       </section>
 
       <section aria-labelledby="privacy-s8">
-        <h2 id="privacy-s8">8. Cookies y analítica</h2>
+        <h2 id="privacy-s8">8. Derechos de los titulares</h2>
         <p>
-          Este sitio puede utilizar herramientas de analítica web (como Google Analytics)
-          que recopilan datos de navegación de forma anonimizada. Puede desactivar
-          el seguimiento desde la configuración de su navegador.
+          Conforme a la Ley 21.719, usted tiene los siguientes derechos sobre sus
+          datos personales:
+        </p>
+        <ul>
+          <li><strong>Acceso:</strong> conocer que datos suyos tratamos y con que finalidad.</li>
+          <li><strong>Rectificacion:</strong> corregir datos inexactos o incompletos.</li>
+          <li><strong>Supresion:</strong> solicitar la eliminacion de sus datos.</li>
+          <li><strong>Oposicion:</strong> oponerse al tratamiento en determinadas circunstancias.</li>
+          <li><strong>Portabilidad:</strong> recibir sus datos en formato estructurado y de uso comun.</li>
+          <li><strong>Bloqueo:</strong> suspender temporalmente el tratamiento de sus datos.</li>
+        </ul>
+        <p>
+          Para ejercer cualquiera de estos derechos, escriba a{' '}
+          {site.contactEmail
+            ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            : <span>nuestro correo de contacto</span>}.
+          Responderemos dentro de 15 dias habiles.
+        </p>
+        <p>
+          Tambien puede solicitar la eliminacion de sus datos directamente en
+          <a href="/eliminacion-de-datos">/eliminacion-de-datos</a>.
         </p>
       </section>
 
       <section aria-labelledby="privacy-s9">
-        <h2 id="privacy-s9">9. Modificaciones</h2>
+        <h2 id="privacy-s9">9. Cookies y tecnologias de seguimiento</h2>
         <p>
-          Esta política puede actualizarse periódicamente. La versión vigente siempre
-          estará disponible en esta página con su fecha de actualización.
+          Este sitio utiliza cookies tecnicas necesarias para su funcionamiento y
+          cookies de analitica de terceros (GA4, Clarity, Metricool). Estas ultimas
+          recopilan datos de navegacion de forma anonimizada o seudonimizada.
+        </p>
+        <p>
+          Puede desactivar las cookies de analitica desde la configuracion de su
+          navegador o mediante extensiones como Google Analytics Opt-out. La
+          desactivacion no afecta la funcionalidad basica del sitio.
         </p>
       </section>
 
       <section aria-labelledby="privacy-s10">
-        <h2 id="privacy-s10">10. Contacto</h2>
+        <h2 id="privacy-s10">10. Seguridad</h2>
         <p>
-          Para consultas sobre esta política o el tratamiento de sus datos:
+          Aplicamos medidas tecnicas y organizativas razonables para proteger sus
+          datos personales, incluyendo:
+        </p>
+        <ul>
+          <li>Conexiones cifradas (HTTPS/TLS) en todos los servicios.</li>
+          <li>Autenticacion segura con proveedores de identidad verificados.</li>
+          <li>Acceso restringido a datos de clientes, limitado al personal autorizado.</li>
+          <li>Respaldos periodicos y almacenamiento en infraestructura con certificaciones de seguridad.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="privacy-s11">
+        <h2 id="privacy-s11">11. Modificaciones</h2>
+        <p>
+          Esta politica puede actualizarse para reflejar cambios en nuestras practicas
+          o en la legislacion aplicable. La version vigente estara siempre disponible
+          en esta pagina con su fecha de actualizacion. Cambios sustanciales seran
+          comunicados a los clientes activos.
+        </p>
+      </section>
+
+      <section aria-labelledby="privacy-s12">
+        <h2 id="privacy-s12">12. Contacto y reclamaciones</h2>
+        <p>
+          Para consultas sobre esta politica o el tratamiento de sus datos:
         </p>
         {site.contactEmail && (
           <p>
@@ -145,43 +216,43 @@ const description = 'Política de privacidad y tratamiento de datos personales d
           <strong>Sitio web:</strong>{' '}
           <a href={site.url}>{site.url}</a>
         </p>
+        <p>
+          Si considera que el tratamiento de sus datos vulnera sus derechos, puede
+          presentar una reclamacion ante la Agencia de Proteccion de Datos Personales
+          de Chile, una vez que esta se encuentre en funcionamiento.
+        </p>
       </section>
 
     </div>
 
-    <div class="privacy__back">
-      <a href="/" class="privacy__back-link">← Volver al inicio</a>
+    <nav class="legal__nav" aria-label="Paginas legales relacionadas">
+      <ul>
+        <li><a href="/terms">Condiciones del servicio</a></li>
+        <li><a href="/eliminacion-de-datos">Eliminacion de datos</a></li>
+      </ul>
+    </nav>
+
+    <div class="legal__back">
+      <a href="/" class="legal__back-link">&larr; Volver al inicio</a>
     </div>
 
   </article>
 </Base>
 
 <style>
-  .privacy {
+  .legal {
     padding-block: var(--spacing-16);
     max-width: var(--container-content);
   }
 
-  /* ── Provisional notice ───────────────────────────────────── */
-  .privacy__notice {
-    background: var(--color-warning-50);
-    border: 1px solid var(--color-warning-500);
-    border-radius: var(--radius-md);
-    padding: var(--spacing-4) var(--spacing-5);
-    font-size: var(--font-size-body-sm);
-    color: var(--color-warning-500);
-    margin-bottom: var(--spacing-10);
-    line-height: var(--line-height-body-md);
-  }
-
-  /* ── Header ───────────────────────────────────────────────── */
-  .privacy__header {
+  /* -- Header ------------------------------------------------ */
+  .legal__header {
     margin-bottom: var(--spacing-12);
     padding-bottom: var(--spacing-8);
     border-bottom: 1px solid var(--color-border-subtle);
   }
 
-  .privacy__title {
+  .legal__title {
     font-size: var(--font-size-display-md);
     font-weight: var(--font-weight-bold);
     letter-spacing: -0.02em;
@@ -189,68 +260,108 @@ const description = 'Política de privacidad y tratamiento de datos personales d
     margin-bottom: var(--spacing-3);
   }
 
-  .privacy__meta {
+  .legal__meta {
     font-size: var(--font-size-body-sm);
     color: var(--color-text-tertiary);
   }
 
-  /* ── Body ─────────────────────────────────────────────────── */
-  .privacy__body {
+  /* -- Body -------------------------------------------------- */
+  .legal__body {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-10);
   }
 
-  .privacy__body section {
+  .legal__body section {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
   }
 
-  .privacy__body h2 {
+  .legal__body h2 {
     font-size: var(--font-size-heading-lg);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text-primary);
   }
 
-  .privacy__body p,
-  .privacy__body li {
+  .legal__body h3 {
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-2);
+  }
+
+  .legal__body p,
+  .legal__body li {
     font-size: var(--font-size-body-lg);
     line-height: var(--line-height-body-lg);
     color: var(--color-text-secondary);
   }
 
-  .privacy__body ul {
+  .legal__body ul {
     padding-left: var(--spacing-6);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2);
   }
 
-  .privacy__body a {
+  .legal__body a {
     color: var(--color-interactive-default);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
-  .privacy__body a:hover {
+  .legal__body a:hover {
     color: var(--color-interactive-hover);
   }
 
-  .privacy__body a:focus-visible {
+  .legal__body a:focus-visible {
     outline: 2px solid var(--color-interactive-default);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
-  /* ── Back link ────────────────────────────────────────────── */
-  .privacy__back {
-    margin-top: var(--spacing-16);
+  .legal__body code {
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+    background: var(--color-bg-alt);
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+  }
+
+  /* -- Related nav ------------------------------------------- */
+  .legal__nav {
+    margin-top: var(--spacing-12);
     padding-top: var(--spacing-8);
     border-top: 1px solid var(--color-border-subtle);
   }
 
-  .privacy__back-link {
+  .legal__nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--spacing-6);
+    flex-wrap: wrap;
+  }
+
+  .legal__nav a {
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-interactive-default);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal__nav a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  /* -- Back link --------------------------------------------- */
+  .legal__back {
+    margin-top: var(--spacing-8);
+  }
+
+  .legal__back-link {
     font-size: var(--font-size-body-md);
     font-weight: var(--font-weight-medium);
     color: var(--color-text-secondary);
@@ -258,11 +369,11 @@ const description = 'Política de privacidad y tratamiento de datos personales d
     transition: color var(--duration-fast) var(--easing-default);
   }
 
-  .privacy__back-link:hover {
+  .legal__back-link:hover {
     color: var(--color-interactive-default);
   }
 
-  .privacy__back-link:focus-visible {
+  .legal__back-link:focus-visible {
     outline: 2px solid var(--color-interactive-default);
     outline-offset: 4px;
     border-radius: var(--radius-sm);

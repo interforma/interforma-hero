@@ -1,0 +1,328 @@
+---
+import Base from '@layouts/Base.astro';
+import { site } from '@config/site';
+
+const title = `Condiciones del servicio — ${site.name}`;
+const description = 'Condiciones generales de uso del sitio web y servicios de Interforma.';
+const lastUpdated = '2026-12-14';
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={new URL('terms', site.url).href}
+>
+  <article class="legal container" aria-labelledby="terms-title">
+
+    <header class="legal__header">
+      <p class="eyebrow" style="margin-bottom: var(--spacing-4);">Legal</p>
+      <h1 id="terms-title" class="legal__title">Condiciones del servicio</h1>
+      <p class="legal__meta">
+        Ultima actualizacion: <time datetime={lastUpdated}>14 de diciembre de 2026</time>
+      </p>
+    </header>
+
+    <div class="legal__body">
+
+      <section aria-labelledby="terms-s1">
+        <h2 id="terms-s1">1. Alcance</h2>
+        <p>
+          Estas condiciones regulan el uso del sitio web
+          <a href={site.url}>interforma.digital</a>, del portal de clientes
+          (<code>portal.interforma.digital</code>) y de las herramientas internas
+          de Interforma, incluido Interforma Studio.
+        </p>
+        <p>
+          Al acceder a cualquiera de estos servicios, usted acepta estas condiciones.
+          Si no esta de acuerdo, le pedimos no utilizar los servicios.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s2">
+        <h2 id="terms-s2">2. Descripcion de los servicios</h2>
+
+        <h3>2.1 Sitio web publico</h3>
+        <p>
+          El sitio <a href={site.url}>interforma.digital</a> es un sitio informativo
+          que presenta los servicios de consultoria en transformacion digital de
+          Interforma, casos de uso y contenido editorial.
+        </p>
+
+        <h3>2.2 Portal de clientes</h3>
+        <p>
+          Plataforma de acceso restringido para clientes con contrato vigente, donde
+          pueden consultar reportes, metricas y el estado de sus proyectos.
+        </p>
+
+        <h3>2.3 Interforma Studio</h3>
+        <p>
+          Herramienta interna de gestion editorial, analitica y reporting de
+          Interforma. No es un producto de software de acceso publico (SaaS).
+          Su uso esta restringido a personal autorizado de Interforma y a clientes
+          que lo requieran como parte de su contrato de servicios. El acceso se
+          otorga mediante autenticacion segura (OAuth) y puede ser revocado en
+          cualquier momento.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s3">
+        <h2 id="terms-s3">3. Acceso y cuentas</h2>
+        <ul>
+          <li>El sitio web publico no requiere registro ni cuenta de usuario.</li>
+          <li>El acceso al portal de clientes y a Studio se otorga bajo contrato de servicios y requiere autenticacion.</li>
+          <li>Usted es responsable de mantener la confidencialidad de sus credenciales de acceso.</li>
+          <li>Interforma puede suspender o revocar el acceso si detecta un uso indebido o al termino del contrato.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="terms-s4">
+        <h2 id="terms-s4">4. Uso aceptable</h2>
+        <p>Al utilizar los servicios, usted se compromete a:</p>
+        <ul>
+          <li>No intentar acceder a areas restringidas sin autorizacion.</li>
+          <li>No utilizar los servicios para actividades ilegales o que vulneren derechos de terceros.</li>
+          <li>No realizar ingenieria inversa, scraping automatizado ni ataques de cualquier tipo contra la infraestructura.</li>
+          <li>Respetar los derechos de propiedad intelectual de Interforma y de terceros.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="terms-s5">
+        <h2 id="terms-s5">5. Propiedad intelectual</h2>
+        <p>
+          El contenido del sitio web (textos, disenos, graficos, logotipos, codigo fuente)
+          es propiedad de Interforma o de sus respectivos autores y esta protegido por
+          la legislacion chilena e internacional sobre propiedad intelectual.
+        </p>
+        <p>
+          Los reportes e informes generados para clientes a traves del portal o Studio
+          son propiedad del cliente, salvo que el contrato de servicios disponga otra cosa.
+          Las herramientas y metodologias utilizadas para generarlos permanecen como
+          propiedad de Interforma.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s6">
+        <h2 id="terms-s6">6. Proteccion de datos</h2>
+        <p>
+          El tratamiento de datos personales se rige por nuestra
+          <a href="/privacidad">Politica de privacidad</a>, conforme a la Ley 21.719
+          de Chile. Puede solicitar la eliminacion de sus datos en
+          <a href="/eliminacion-de-datos">/eliminacion-de-datos</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s7">
+        <h2 id="terms-s7">7. Integraciones con terceros</h2>
+        <p>
+          Algunos servicios de Interforma se integran con plataformas de terceros
+          (Google, Meta, LinkedIn, entre otras) mediante APIs autorizadas. Estas
+          integraciones se utilizan unicamente para las finalidades descritas en el
+          contrato de servicios y en la politica de privacidad.
+        </p>
+        <p>
+          Interforma no almacena credenciales de acceso de terceros mas alla de los
+          tokens de sesion necesarios para operar las integraciones autorizadas.
+          Usted puede revocar el acceso a estas integraciones en cualquier momento
+          desde la configuracion de la plataforma correspondiente.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s8">
+        <h2 id="terms-s8">8. Disponibilidad y limitaciones</h2>
+        <p>
+          Interforma hace esfuerzos razonables para mantener la disponibilidad de
+          sus servicios, pero no garantiza un funcionamiento ininterrumpido. Los
+          servicios se proporcionan "tal cual" y "segun disponibilidad".
+        </p>
+        <p>
+          Interforma no sera responsable por danos indirectos, incidentales o
+          consecuentes derivados del uso o la imposibilidad de uso de los servicios,
+          en la medida permitida por la ley.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s9">
+        <h2 id="terms-s9">9. Modificaciones</h2>
+        <p>
+          Estas condiciones pueden actualizarse para reflejar cambios en los servicios
+          o en la legislacion aplicable. La version vigente estara siempre disponible
+          en esta pagina. Los cambios sustanciales seran notificados a los clientes
+          activos con al menos 15 dias de anticipacion.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s10">
+        <h2 id="terms-s10">10. Legislacion aplicable</h2>
+        <p>
+          Estas condiciones se rigen por la legislacion de la Republica de Chile.
+          Cualquier controversia se sometera a los tribunales ordinarios de Santiago,
+          Chile, salvo que la ley disponga otra competencia.
+        </p>
+      </section>
+
+      <section aria-labelledby="terms-s11">
+        <h2 id="terms-s11">11. Contacto</h2>
+        {site.contactEmail && (
+          <p>
+            Para consultas sobre estas condiciones:
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
+        )}
+        <p>
+          <strong>Sitio web:</strong>{' '}
+          <a href={site.url}>{site.url}</a>
+        </p>
+      </section>
+
+    </div>
+
+    <nav class="legal__nav" aria-label="Paginas legales relacionadas">
+      <ul>
+        <li><a href="/privacidad">Politica de privacidad</a></li>
+        <li><a href="/eliminacion-de-datos">Eliminacion de datos</a></li>
+      </ul>
+    </nav>
+
+    <div class="legal__back">
+      <a href="/" class="legal__back-link">&larr; Volver al inicio</a>
+    </div>
+
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--spacing-16);
+    max-width: var(--container-content);
+  }
+
+  .legal__header {
+    margin-bottom: var(--spacing-12);
+    padding-bottom: var(--spacing-8);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .legal__title {
+    font-size: var(--font-size-display-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .legal__meta {
+    font-size: var(--font-size-body-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .legal__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-10);
+  }
+
+  .legal__body section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .legal__body h2 {
+    font-size: var(--font-size-heading-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  .legal__body h3 {
+    font-size: var(--font-size-body-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-2);
+  }
+
+  .legal__body p,
+  .legal__body li {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--line-height-body-lg);
+    color: var(--color-text-secondary);
+  }
+
+  .legal__body ul {
+    padding-left: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .legal__body a {
+    color: var(--color-interactive-default);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal__body a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  .legal__body a:focus-visible {
+    outline: 2px solid var(--color-interactive-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .legal__body code {
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+    background: var(--color-bg-alt);
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+  }
+
+  .legal__nav {
+    margin-top: var(--spacing-12);
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .legal__nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--spacing-6);
+    flex-wrap: wrap;
+  }
+
+  .legal__nav a {
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-interactive-default);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal__nav a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  .legal__back {
+    margin-top: var(--spacing-8);
+  }
+
+  .legal__back-link {
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-default);
+  }
+
+  .legal__back-link:hover {
+    color: var(--color-interactive-default);
+  }
+
+  .legal__back-link:focus-visible {
+    outline: 2px solid var(--color-interactive-default);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+</style>
