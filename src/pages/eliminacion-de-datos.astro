@@ -1,0 +1,275 @@
+---
+import Base from '@layouts/Base.astro';
+import { site } from '@config/site';
+
+const title = `Eliminacion de datos — ${site.name}`;
+const description = 'Procedimiento para solicitar la eliminacion de datos personales y revocar autorizaciones en Interforma.';
+const lastUpdated = '2026-12-14';
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={new URL('eliminacion-de-datos', site.url).href}
+>
+  <article class="legal container" aria-labelledby="deletion-title">
+
+    <header class="legal__header">
+      <p class="eyebrow" style="margin-bottom: var(--spacing-4);">Legal</p>
+      <h1 id="deletion-title" class="legal__title">Eliminacion de datos</h1>
+      <p class="legal__meta">
+        Ultima actualizacion: <time datetime={lastUpdated}>14 de diciembre de 2026</time>
+      </p>
+    </header>
+
+    <div class="legal__body">
+
+      <section aria-labelledby="del-s1">
+        <h2 id="del-s1">1. Su derecho a la eliminacion</h2>
+        <p>
+          Conforme a la <strong>Ley 21.719</strong> de Chile, usted tiene derecho a
+          solicitar la supresion de sus datos personales cuando ya no sean necesarios
+          para la finalidad con la que fueron recopilados, cuando retire su
+          consentimiento, o en las demas circunstancias previstas por la ley.
+        </p>
+      </section>
+
+      <section aria-labelledby="del-s2">
+        <h2 id="del-s2">2. Como solicitar la eliminacion</h2>
+        <p>
+          Envie un correo electronico a{' '}
+          {site.contactEmail
+            ? <a href={`mailto:${site.contactEmail}?subject=Solicitud de eliminacion de datos`}>{site.contactEmail}</a>
+            : <span>nuestro correo de contacto</span>}{' '}
+          con el asunto <strong>"Solicitud de eliminacion de datos"</strong> e incluya:
+        </p>
+        <ul>
+          <li>Su nombre completo.</li>
+          <li>El correo electronico o dato de contacto con el que se registro o nos contacto.</li>
+          <li>Una descripcion de los datos que desea eliminar (o indique "todos mis datos").</li>
+          <li>Si aplica, el servicio especifico (sitio web, portal de clientes, Studio, lista de espera).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="del-s3">
+        <h2 id="del-s3">3. Plazos de respuesta</h2>
+        <ul>
+          <li><strong>Confirmacion de recepcion:</strong> dentro de 2 dias habiles.</li>
+          <li><strong>Ejecucion de la eliminacion:</strong> dentro de 15 dias habiles desde la confirmacion de su identidad.</li>
+          <li>Una vez completada la eliminacion, le enviaremos un correo de confirmacion con un codigo de referencia.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="del-s4">
+        <h2 id="del-s4">4. Que datos se eliminan</h2>
+        <p>Dependiendo de su solicitud, podemos eliminar:</p>
+        <ul>
+          <li>Datos de contacto (nombre, correo, telefono) almacenados en nuestros sistemas.</li>
+          <li>Inscripcion en la lista de espera de Libreta de Fierros.</li>
+          <li>Datos de cuenta y proyecto en el portal de clientes o en Studio.</li>
+          <li>Registros de comunicaciones previas.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="del-s5">
+        <h2 id="del-s5">5. Datos que podemos retener</h2>
+        <p>
+          En algunos casos, la ley nos obliga o faculta a conservar ciertos datos
+          aun despues de su solicitud:
+        </p>
+        <ul>
+          <li><strong>Obligaciones legales y tributarias:</strong> documentos contables y facturacion se conservan segun los plazos legales chilenos (hasta 6 anos).</li>
+          <li><strong>Datos anonimizados:</strong> datos estadisticos que no permiten identificarlo no constituyen datos personales y pueden conservarse.</li>
+          <li><strong>Datos en plataformas de terceros:</strong> los datos recopilados por Google Analytics, Microsoft Clarity o Metricool se rigen por las politicas de retencion de cada proveedor. Interforma no tiene acceso para eliminarlos individualmente, pero estos datos son anonimizados o seudonimizados por defecto.</li>
+        </ul>
+        <p>
+          Si alguno de sus datos no puede eliminarse, se lo comunicaremos con la
+          justificacion legal correspondiente.
+        </p>
+      </section>
+
+      <section aria-labelledby="del-s6">
+        <h2 id="del-s6">6. Revocacion de autorizaciones</h2>
+        <p>
+          Si autorizo a Interforma a acceder a sus cuentas de terceros (Google,
+          Meta, LinkedIn u otros) mediante OAuth, puede revocar ese acceso en
+          cualquier momento:
+        </p>
+        <ul>
+          <li><strong>Google:</strong> <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer" target="_blank">myaccount.google.com/permissions</a></li>
+          <li><strong>Meta (Facebook/Instagram):</strong> Configuracion &gt; Aplicaciones y sitios web en su cuenta de Facebook o Instagram.</li>
+          <li><strong>LinkedIn:</strong> Configuracion &gt; Datos y privacidad &gt; Aplicaciones permitidas.</li>
+        </ul>
+        <p>
+          Al revocar el acceso, Interforma dejara de recibir datos de esa plataforma.
+          Puede ademas solicitarnos la eliminacion de los datos ya recopilados
+          mediante el procedimiento descrito en la seccion 2.
+        </p>
+      </section>
+
+      <section aria-labelledby="del-s7">
+        <h2 id="del-s7">7. Eliminacion al usar Facebook Login</h2>
+        <p>
+          Si accedio a algun servicio de Interforma mediante Facebook Login, puede
+          solicitar la eliminacion de los datos asociados a traves de este mismo
+          procedimiento. Al recibir su solicitud:
+        </p>
+        <ul>
+          <li>Eliminaremos todos los datos personales vinculados a su cuenta de Facebook en nuestros sistemas.</li>
+          <li>Le enviaremos una confirmacion con un codigo de referencia para seguimiento.</li>
+          <li>Tambien puede eliminar la conexion directamente desde la configuracion de aplicaciones de Facebook.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="del-s8">
+        <h2 id="del-s8">8. Contacto</h2>
+        {site.contactEmail && (
+          <p>
+            Para cualquier consulta sobre la eliminacion de sus datos:
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
+        )}
+        <p>
+          Si considera que su solicitud no fue atendida adecuadamente, puede
+          presentar una reclamacion ante la Agencia de Proteccion de Datos
+          Personales de Chile.
+        </p>
+      </section>
+
+    </div>
+
+    <nav class="legal__nav" aria-label="Paginas legales relacionadas">
+      <ul>
+        <li><a href="/privacidad">Politica de privacidad</a></li>
+        <li><a href="/terms">Condiciones del servicio</a></li>
+      </ul>
+    </nav>
+
+    <div class="legal__back">
+      <a href="/" class="legal__back-link">&larr; Volver al inicio</a>
+    </div>
+
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: var(--spacing-16);
+    max-width: var(--container-content);
+  }
+
+  .legal__header {
+    margin-bottom: var(--spacing-12);
+    padding-bottom: var(--spacing-8);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .legal__title {
+    font-size: var(--font-size-display-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-3);
+  }
+
+  .legal__meta {
+    font-size: var(--font-size-body-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  .legal__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-10);
+  }
+
+  .legal__body section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .legal__body h2 {
+    font-size: var(--font-size-heading-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  .legal__body p,
+  .legal__body li {
+    font-size: var(--font-size-body-lg);
+    line-height: var(--line-height-body-lg);
+    color: var(--color-text-secondary);
+  }
+
+  .legal__body ul {
+    padding-left: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .legal__body a {
+    color: var(--color-interactive-default);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal__body a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  .legal__body a:focus-visible {
+    outline: 2px solid var(--color-interactive-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .legal__nav {
+    margin-top: var(--spacing-12);
+    padding-top: var(--spacing-8);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .legal__nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--spacing-6);
+    flex-wrap: wrap;
+  }
+
+  .legal__nav a {
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-interactive-default);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .legal__nav a:hover {
+    color: var(--color-interactive-hover);
+  }
+
+  .legal__back {
+    margin-top: var(--spacing-8);
+  }
+
+  .legal__back-link {
+    font-size: var(--font-size-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--easing-default);
+  }
+
+  .legal__back-link:hover {
+    color: var(--color-interactive-default);
+  }
+
+  .legal__back-link:focus-visible {
+    outline: 2px solid var(--color-interactive-default);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+</style>
