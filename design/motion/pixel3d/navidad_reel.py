@@ -209,10 +209,10 @@ def particles(ctx, t, lo, hi, night, rain):
             ctx.save(); ctx.translate(round(xc/6)*6, round(yc/6)*6); ctx.rotate(t*3 + ph)
             ctx.set_source_rgba(*CONF[idx % 6], conf_k*(.55 + .4*z)); ctx.rectangle(-s*.7, -s*.3, s*1.4, s*.6); ctx.fill(); ctx.restore()
 
-def punto2(ctx, x, y, r, look, mood='atento', blink=1.0, t=0.0):
+def punto2(ctx, x, y, r, look, mood='atento', blink=1.0, t=0.0, shadow=True):
     """Punto según DESIGN.md §4 y src/lib/punto.ts: círculo Energía con ojos Umbra, sin boca ni brazos,
     sin otros colores salvo la gota Cielo de «uy». Coordenadas del SVG original (caja 200, círculo r=72 en 100,108)."""
-    ctx.save(); ctx.set_source_rgba(0, 0, 0, .22); ctx.scale(1, .25); ctx.arc(x, (y+r+12)/.25, r*.85, 0, 6.283); ctx.fill(); ctx.restore()
+    if shadow: ctx.save(); ctx.set_source_rgba(0, 0, 0, .22); ctx.scale(1, .25); ctx.arc(x, (y+r+12)/.25, r*.85, 0, 6.283); ctx.fill(); ctx.restore()
     f = r/72.0; X = lambda u: x + (u-100)*f + look[0]*r*.08; Y = lambda v: y + (v-108)*f + look[1]*r*.08
     ctx.set_source_rgb(*E); ctx.arc(x, y, r, 0, 6.283); ctx.fill()
     ctx.set_source_rgb(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
