@@ -209,55 +209,47 @@ def particles(ctx, t, lo, hi, night, rain):
             ctx.save(); ctx.translate(round(xc/6)*6, round(yc/6)*6); ctx.rotate(t*3 + ph)
             ctx.set_source_rgba(*CONF[idx % 6], conf_k*(.55 + .4*z)); ctx.rectangle(-s*.7, -s*.3, s*1.4, s*.6); ctx.fill(); ctx.restore()
 
-def punto2(ctx, x, y, r, look, mood='ok', blink=1.0):
+def punto2(ctx, x, y, r, look, mood='atento', blink=1.0, t=0.0):
+    """Punto según DESIGN.md §4 y src/lib/punto.ts: círculo Energía con ojos Umbra, sin boca ni brazos,
+    sin otros colores salvo la gota Cielo de «uy». Coordenadas del SVG original (caja 200, círculo r=72 en 100,108)."""
     ctx.save(); ctx.set_source_rgba(0, 0, 0, .22); ctx.scale(1, .25); ctx.arc(x, (y+r+12)/.25, r*.85, 0, 6.283); ctx.fill(); ctx.restore()
+    f = r/72.0; X = lambda u: x + (u-100)*f + look[0]*r*.08; Y = lambda v: y + (v-108)*f + look[1]*r*.08
     ctx.set_source_rgb(*E); ctx.arc(x, y, r, 0, 6.283); ctx.fill()
-    ctx.set_source_rgba(1, 1, 1, .18); ctx.arc(x - r*.35, y - r*.4, r*.28, 0, 6.283); ctx.fill()
-    ox, oy = look[0]*r*.1, look[1]*r*.1
-    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    if mood == 'shades':
-        for dx in (-1, 1):
-            cx0 = x + dx*r*.3 + ox*.5; cy0 = y - r*.12
-            ctx.set_source_rgb(*INK); ctx.save(); ctx.translate(cx0, cy0); ctx.scale(1, .78); ctx.arc(0, 0, r*.25, 0, 6.283); ctx.restore(); ctx.fill()
-            ctx.set_source_rgba(1, 1, 1, .55); ctx.set_line_width(r*.05); ctx.arc(cx0, cy0, r*.15, 3.6, 4.4); ctx.stroke()
-        ctx.set_source_rgb(*INK); ctx.set_line_width(r*.07); ctx.move_to(x - r*.07, y - r*.16); ctx.line_to(x + r*.07, y - r*.16); ctx.stroke()
-        ctx.move_to(x - r*.55, y - r*.18); ctx.line_to(x - r*.92, y - r*.3); ctx.move_to(x + r*.55, y - r*.18); ctx.line_to(x + r*.92, y - r*.3); ctx.stroke()
-        ctx.set_line_width(r*.08); ctx.move_to(x - r*.24, y + r*.26); ctx.curve_to(x - r*.1, y + r*.44, x + r*.1, y + r*.44, x + r*.24, y + r*.26); ctx.stroke()
-        return
-    for dx in (-1, 1):
-        ex, ey = x + dx*r*.28 + ox, y - r*.12 + oy
-        ctx.set_source_rgb(*INK)
-        if mood == 'happy':
-            ctx.set_line_width(r*.1); ctx.move_to(ex - r*.13, ey + r*.05); ctx.curve_to(ex - r*.06, ey - r*.13, ex + r*.06, ey - r*.13, ex + r*.13, ey + r*.05); ctx.stroke()
-        else:
-            rr = r*(.12 if mood == 'surprised' else .1)
-            ctx.save(); ctx.translate(ex, ey); ctx.scale(1, 1.45*blink); ctx.arc(0, 0, rr, 0, 6.283); ctx.restore(); ctx.fill()
-            if blink > .5: ctx.set_source_rgb(1, 1, 1); ctx.arc(ex + rr*.35, ey - rr*.55, rr*.35, 0, 6.283); ctx.fill()
-    ctx.set_source_rgb(*INK); ctx.set_line_width(r*.08)
-    if mood == 'surprised':
-        ctx.save(); ctx.translate(x + ox*.6, y + r*.32); ctx.scale(1, 1.3); ctx.arc(0, 0, r*.09, 0, 6.283); ctx.restore(); ctx.fill()
-    elif mood == 'happy':
-        ctx.move_to(x - r*.2, y + r*.22); ctx.curve_to(x - r*.08, y + r*.4, x + r*.08, y + r*.4, x + r*.2, y + r*.22); ctx.close_path(); ctx.fill()
-    else:
-        ctx.move_to(x - r*.13 + ox*.6, y + r*.27); ctx.curve_to(x - r*.04, y + r*.34, x + r*.04, y + r*.34, x + r*.13 + ox*.6, y + r*.27); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    def oval(cx_, cy_, w, h):
+        ctx.save(); ctx.translate(X(cx_), Y(cy_)); ctx.scale(w*f, h*f*blink); ctx.arc(0, 0, 1, 0, 6.283); ctx.restore(); ctx.fill()
+    if mood == 'sorpresa':
+        for cx_ in (80, 120): ctx.arc(X(cx_), Y(98), 13*f, 0, 6.283); ctx.fill()
+        ctx.set_line_width(4*f)
+        for (x1, y1, x2, y2) in ((100, 22, 100, 10), (70, 28, 64, 18), (130, 28, 136, 18)):
+            ctx.move_to(x + (x1-100)*f, y + (y1-108)*f); ctx.line_to(x + (x2-100)*f, y + (y2-108)*f); ctx.stroke()
+    elif mood == 'celebra':
+        ctx.set_line_width(7*f)
+        for x0 in (70, 106):
+            ctx.move_to(X(x0), Y(102)); ctx.line_to(X(x0+12), Y(88)); ctx.line_to(X(x0+24), Y(102)); ctx.stroke()
+        for i, (cx_, cy_, sz) in enumerate(((20, 32, 12), (177, 25, 10), (28, 150, 10))):
+            k = .6 + .4*math.sin(t*6 + i*1.7)
+            ctx.rectangle(x + (cx_-100)*f - sz*f*k/2, y + (cy_-108)*f - sz*f*k/2, sz*f*k, sz*f*k); ctx.fill()
+    elif mood == 'uy':
+        oval(82, 114, 8, 12); oval(118, 114, 8, 12)
+        gx, gy = x + (156-100)*f, y + (56-108)*f
+        ctx.move_to(gx, gy); ctx.curve_to(gx - 9*f, gy + 14*f, gx - 6*f, gy + 20*f, gx, gy + 20*f); ctx.curve_to(gx + 6*f, gy + 20*f, gx + 9*f, gy + 14*f, gx, gy); ctx.close_path()
+        ctx.set_source_rgb(*CIELO); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(2.5*f); ctx.stroke()
+    elif mood == 'piensa':
+        oval(94, 92, 9, 16); oval(126, 92, 9, 16)
+    else:  # atento / saluda
+        oval(82, 100, 9, 16); oval(118, 100, 9, 16)
 
 def accessories(ctx, px, py, r, t):
-    # bufanda (noche), lentes (sol), paraguas (lluvia), gorro (cierre)
+    # Punto no lleva ropa ni otros colores: solo el paraguas flota sobre él como objeto aparte cuando llueve
     night, day, rain = wx(t)
-    if t < 6.6 or t > T_END:
-        ctx.set_source_rgb(*E800); ctx.rectangle(px - r*.6, py + r*.62, r*1.2, r*.17); ctx.fill()
-        ctx.rectangle(px + r*.24, py + r*.7, r*.16, r*.36); ctx.fill()
     if rain > .05:
-        k = rain; hx0, hy0 = px - r*.2, py - r*1.0
-        ctx.set_source_rgba(*INK, k); ctx.set_line_width(8); ctx.move_to(hx0, hy0 - r*1.05); ctx.line_to(hx0, py - r*.2); ctx.stroke()
-        ctx.set_source_rgba(*E, k)
-        ctx.arc(hx0, hy0 - r*.9, r*1.25, math.pi, 2*math.pi); ctx.close_path(); ctx.fill()
-        ctx.set_source_rgba(*E800, k)
-        for j in range(5): ctx.arc(hx0 - r*1.0 + j*r*.5, hy0 - r*.9, r*.25, 0, math.pi); ctx.fill()
-    if t > T_END:
-        ctx.set_source_rgb(*E800); ctx.move_to(px - r*.75, py - r*.62); ctx.curve_to(px - r*.2, py - r*1.6, px + r*.6, py - r*1.7, px + r*1.0, py - r*1.05); ctx.line_to(px + r*.72, py - r*.62); ctx.close_path(); ctx.fill()
-        ctx.set_source_rgb(*PAPEL); ctx.rectangle(px - r*.85, py - r*.74, r*1.7, r*.22); ctx.fill()
-        pix_disc(ctx, px + r*1.02, py - r*1.05, r*.2, PAPEL, 1, 8)
+        k = rain; hx0, hy0 = px - r*.1, py - r*1.25
+        ctx.set_source_rgba(*INK, k); ctx.set_line_width(8); ctx.move_to(hx0, hy0 - r*.85); ctx.line_to(hx0, hy0 + r*.05); ctx.stroke()
+        ctx.arc(hx0 + 14, hy0 + r*.05, 14, math.pi, 0); ctx.stroke()
+        ctx.set_source_rgba(*CIELO, k); ctx.arc(hx0, hy0 - r*.7, r*1.25, math.pi, 2*math.pi); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgba(*INK, k*.6); ctx.set_line_width(4)
+        for j in range(1, 4): ctx.move_to(hx0, hy0 - r*1.95); ctx.line_to(hx0 - r*1.25 + j*r*.62, hy0 - r*.7); ctx.stroke()
 
 def cat_full(ctx, x, y, k, t):
     if k <= 0: return
@@ -418,11 +410,12 @@ def frame(t):
         happy = (5.1 < t < 6.4) or (7.0 < t < 8.2) or (17.0 < t < 18.4) or t > 19.5
         if 12.0 < t < 13.0: look = (0, -1)
         night_, day_, rain_ = wx(t)
-        mood = 'happy' if happy else 'ok'
-        if day_ > .5 and t < T_END and not (12.0 < t < 13.0): mood = 'shades'
-        if 11.9 < t < 13.0 or 3.9 < t < 4.5: mood = 'surprised'
-        if t > T_END: mood = 'happy'
-        punto2(ctx, px, py, 92, look, mood, blink)
+        mood = 'atento'
+        if 3.9 < t < 4.5 or 11.9 < t < 13.2: mood = 'sorpresa'
+        elif 4.9 < t < 6.4 or 16.9 < t < 18.6 or t > T_END + .3: mood = 'celebra'
+        elif 7.6 < t < 11.0: mood = 'uy'
+        elif 19.6 < t < 21.0: mood = 'piensa'
+        punto2(ctx, px, py, 92, look, mood, blink if mood in ('atento', 'piensa', 'uy') else 1, t)
         accessories(ctx, px, py, 92, t)
     rain_streaks(ctx, t, rain)
     particles(ctx, t, .45, 1.01, night, rain)
