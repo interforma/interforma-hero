@@ -46,7 +46,7 @@ for v in VOX:
     v.append((rnd.uniform(-14, 14), rnd.uniform(16, 30), rnd.uniform(-8, 8), rnd.uniform(-3, 3)))  # origen y giro
 
 # ---------- nieve de píxeles ----------
-SNOW = [(rnd.random()*W, rnd.random()*H, rnd.random(), rnd.random()*6.28, rnd.random() < .2) for _ in range(460)]
+SNOW = [(rnd.random()*W, rnd.random()*H, rnd.random(), rnd.random()*6.28, rnd.random() < .2) for _ in range(640)]
 
 def project(p, ang, cx, cy, sc):
     x, y, z = p
@@ -198,28 +198,55 @@ def particles(ctx, t, lo, hi, night, rain):
     conf_k = prog(t, 6.3, 6.9) * (1 - prog(t, 10.4, 11.4))
     for idx, (x0, y0, z, ph, blue) in enumerate(SNOW):
         if not (lo <= z < hi): continue
-        s = 4 + 15*z; sp = 70 + 300*z
+        s = 3 + 8*z; sp = 60 + 240*z
         x = (x0 + 30*math.sin(t*1.2 + ph) + 40*z*t) % W
         y = (y0 + sp*t) % (H+40) - 20
         if snow_k > 0.01:
             ctx.set_source_rgba(*(CIELO if blue else PAPEL), (.25 + .6*z)*snow_k)
-            ctx.rectangle(round(x/6)*6, round(y/6)*6, s, s); ctx.fill()
+            ctx.rectangle(round(x/4)*4, round(y/4)*4, s, s); ctx.fill()
         if conf_k > 0.01:
             yc = (y0 - (120 + 200*z)*(t-6.3)) % (H+40) - 20; xc = (x0 + 60*math.sin(t*2 + ph)) % W
             ctx.save(); ctx.translate(round(xc/6)*6, round(yc/6)*6); ctx.rotate(t*3 + ph)
-            ctx.set_source_rgba(*CONF[idx % 6], conf_k*(.55 + .4*z)); ctx.rectangle(-s/2, -s/4, s, s/2); ctx.fill(); ctx.restore()
+            ctx.set_source_rgba(*CONF[idx % 6], conf_k*(.55 + .4*z)); ctx.rectangle(-s*.7, -s*.3, s*1.4, s*.6); ctx.fill(); ctx.restore()
+
+def punto2(ctx, x, y, r, look, mood='ok', blink=1.0):
+    ctx.save(); ctx.set_source_rgba(0, 0, 0, .22); ctx.scale(1, .25); ctx.arc(x, (y+r+12)/.25, r*.85, 0, 6.283); ctx.fill(); ctx.restore()
+    ctx.set_source_rgb(*E); ctx.arc(x, y, r, 0, 6.283); ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, .18); ctx.arc(x - r*.35, y - r*.4, r*.28, 0, 6.283); ctx.fill()
+    ox, oy = look[0]*r*.1, look[1]*r*.1
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if mood == 'shades':
+        for dx in (-1, 1):
+            cx0 = x + dx*r*.3 + ox*.5; cy0 = y - r*.12
+            ctx.set_source_rgb(*INK); ctx.save(); ctx.translate(cx0, cy0); ctx.scale(1, .78); ctx.arc(0, 0, r*.25, 0, 6.283); ctx.restore(); ctx.fill()
+            ctx.set_source_rgba(1, 1, 1, .55); ctx.set_line_width(r*.05); ctx.arc(cx0, cy0, r*.15, 3.6, 4.4); ctx.stroke()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(r*.07); ctx.move_to(x - r*.07, y - r*.16); ctx.line_to(x + r*.07, y - r*.16); ctx.stroke()
+        ctx.move_to(x - r*.55, y - r*.18); ctx.line_to(x - r*.92, y - r*.3); ctx.move_to(x + r*.55, y - r*.18); ctx.line_to(x + r*.92, y - r*.3); ctx.stroke()
+        ctx.set_line_width(r*.08); ctx.move_to(x - r*.24, y + r*.26); ctx.curve_to(x - r*.1, y + r*.44, x + r*.1, y + r*.44, x + r*.24, y + r*.26); ctx.stroke()
+        return
+    for dx in (-1, 1):
+        ex, ey = x + dx*r*.28 + ox, y - r*.12 + oy
+        ctx.set_source_rgb(*INK)
+        if mood == 'happy':
+            ctx.set_line_width(r*.1); ctx.move_to(ex - r*.13, ey + r*.05); ctx.curve_to(ex - r*.06, ey - r*.13, ex + r*.06, ey - r*.13, ex + r*.13, ey + r*.05); ctx.stroke()
+        else:
+            rr = r*(.12 if mood == 'surprised' else .1)
+            ctx.save(); ctx.translate(ex, ey); ctx.scale(1, 1.45*blink); ctx.arc(0, 0, rr, 0, 6.283); ctx.restore(); ctx.fill()
+            if blink > .5: ctx.set_source_rgb(1, 1, 1); ctx.arc(ex + rr*.35, ey - rr*.55, rr*.35, 0, 6.283); ctx.fill()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(r*.08)
+    if mood == 'surprised':
+        ctx.save(); ctx.translate(x + ox*.6, y + r*.32); ctx.scale(1, 1.3); ctx.arc(0, 0, r*.09, 0, 6.283); ctx.restore(); ctx.fill()
+    elif mood == 'happy':
+        ctx.move_to(x - r*.2, y + r*.22); ctx.curve_to(x - r*.08, y + r*.4, x + r*.08, y + r*.4, x + r*.2, y + r*.22); ctx.close_path(); ctx.fill()
+    else:
+        ctx.move_to(x - r*.13 + ox*.6, y + r*.27); ctx.curve_to(x - r*.04, y + r*.34, x + r*.04, y + r*.34, x + r*.13 + ox*.6, y + r*.27); ctx.stroke()
 
 def accessories(ctx, px, py, r, t):
     # bufanda (noche), lentes (sol), paraguas (lluvia), gorro (cierre)
     night, day, rain = wx(t)
     if t < 6.6 or t > T_END:
-        ctx.set_source_rgb(*E800); ctx.rectangle(px - r*.78, py + r*.38, r*1.56, r*.2); ctx.fill()
-        ctx.rectangle(px + r*.28, py + r*.5, r*.18, r*.42); ctx.fill()
-    if day > .5 and t < T_END:
-        k = day
-        ctx.set_source_rgba(*INK, k)
-        for dx in (-.24, .24): ctx.rectangle(px + dx*r - r*.17, py - r*.2, r*.34, r*.22)
-        ctx.rectangle(px - r*.08, py - r*.16, r*.16, r*.06); ctx.fill()
+        ctx.set_source_rgb(*E800); ctx.rectangle(px - r*.6, py + r*.62, r*1.2, r*.17); ctx.fill()
+        ctx.rectangle(px + r*.24, py + r*.7, r*.16, r*.36); ctx.fill()
     if rain > .05:
         k = rain; hx0, hy0 = px - r*.2, py - r*1.0
         ctx.set_source_rgba(*INK, k); ctx.set_line_width(8); ctx.move_to(hx0, hy0 - r*1.05); ctx.line_to(hx0, py - r*.2); ctx.stroke()
@@ -231,6 +258,31 @@ def accessories(ctx, px, py, r, t):
         ctx.set_source_rgb(*E800); ctx.move_to(px - r*.75, py - r*.62); ctx.curve_to(px - r*.2, py - r*1.6, px + r*.6, py - r*1.7, px + r*1.0, py - r*1.05); ctx.line_to(px + r*.72, py - r*.62); ctx.close_path(); ctx.fill()
         ctx.set_source_rgb(*PAPEL); ctx.rectangle(px - r*.85, py - r*.74, r*1.7, r*.22); ctx.fill()
         pix_disc(ctx, px + r*1.02, py - r*1.05, r*.2, PAPEL, 1, 8)
+
+def cat_full(ctx, x, y, k, t):
+    if k <= 0: return
+    j = eback(k); yy = y - 18*j
+    gray, dark = hx('#7B7068'), hx('#5E554E')
+    # cola
+    ctx.set_source_rgb(*dark); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    sw = 14*math.sin(t*4)
+    ctx.move_to(x + 46, yy - 10); ctx.curve_to(x + 100, yy - 20, x + 96 + sw, yy - 90, x + 70 + sw, yy - 110); ctx.stroke()
+    # cuerpo
+    ctx.set_source_rgb(*gray); ctx.save(); ctx.translate(x, yy - 40*j); ctx.scale(1, 1.05); ctx.arc(0, 0, 56*j, 0, 6.283); ctx.restore(); ctx.fill()
+    hy = yy - 112*j
+    ctx.move_to(x - 48, hy - 8); ctx.line_to(x - 38, hy - 66); ctx.line_to(x - 10, hy - 36); ctx.close_path(); ctx.fill()
+    ctx.move_to(x + 48, hy - 8); ctx.line_to(x + 38, hy - 66); ctx.line_to(x + 10, hy - 36); ctx.close_path(); ctx.fill()
+    ctx.arc(x, hy, 50*j, 0, 6.283); ctx.fill()
+    ctx.set_source_rgb(*hx('#E9B9A0')); ctx.move_to(x - 36, hy - 18); ctx.line_to(x - 33, hy - 52); ctx.line_to(x - 18, hy - 32); ctx.close_path(); ctx.fill()
+    ctx.move_to(x + 36, hy - 18); ctx.line_to(x + 33, hy - 52); ctx.line_to(x + 18, hy - 32); ctx.close_path(); ctx.fill()
+    blink = .15 if (t % 2.6) < .1 else 1
+    for dx in (-18, 18):
+        ctx.set_source_rgb(*GOLD); ctx.save(); ctx.translate(x + dx, hy - 4); ctx.scale(1, blink); ctx.arc(0, 0, 10, 0, 6.283); ctx.restore(); ctx.fill()
+        if blink > .5: ctx.set_source_rgb(*INK); ctx.save(); ctx.translate(x + dx + 1, hy - 4); ctx.scale(.45, 1); ctx.arc(0, 0, 8, 0, 6.283); ctx.restore(); ctx.fill()
+    ctx.set_source_rgb(*hx('#E9B9A0')); ctx.move_to(x - 6, hy + 10); ctx.line_to(x + 6, hy + 10); ctx.line_to(x, hy + 17); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(*PAPEL, .8); ctx.set_line_width(2.5)
+    for sgn in (-1, 1):
+        for dy in (-2, 6): ctx.move_to(x + sgn*14, hy + 14 + dy*.3); ctx.line_to(x + sgn*52, hy + 10 + dy); ctx.stroke()
 
 def cat_pop(ctx, x, y, k, t):
     if k <= 0: return
@@ -331,17 +383,17 @@ def frame(t):
     gk = eback(prog(t, 2.4, 3.0))
     if gk > 0:
         A0 = .2; gc = (-4.6, .1, 6.2)
-        lid = 3.4*eout(prog(t, 18.6, 19.1))
-        gift = [cube_polys(gc, 1.8*gk, E, A0, cx, cy, sc), cube_polys((gc[0], gc[1]+1.0+lid, gc[2]), 1.95*gk, GOLD, A0, cx, cy, sc, spin=.9*prog(t, 18.6, 19.1))]
+        lu = eout(prog(t, 18.6, 19.2))
+        lid_pos = (gc[0] - 2.4*lu, gc[1] + 1.0 + 2.2*math.sin(math.pi*lu) - .9*lu, gc[2] + .6*lu)
+        gift = [cube_polys(gc, 1.8*gk, E, A0, cx, cy, sc), cube_polys(lid_pos, 1.95*gk if lu < 1 else 1.6*gk, GOLD, A0, cx, cy, sc, spin=1.6*lu)]
         def drawp(polys):
             for pts, col in polys:
                 ctx.move_to(*pts[0])
                 for p in pts[1:]: ctx.line_to(*p)
                 ctx.close_path(); ctx.set_source_rgb(*col); ctx.fill_preserve(); ctx.set_source_rgba(*INK, .35); ctx.set_line_width(1.2); ctx.stroke()
-        drawp(gift[0][1])
+        drawp(gift[1][1]); drawp(gift[0][1])
         gx, gy, _ = project((gc[0], gc[1]+.9, gc[2]), A0, cx, cy, sc)
-        cat_pop(ctx, gx, gy, prog(t, 18.8, 19.4), t)
-        drawp(gift[1][1])
+        cat_full(ctx, gx, gy, prog(t, 18.9, 19.5), t)
     # destello de la estrella (al ponerla y en el cierre)
     sx, sy, _ = project((0, 14.0, 0), ang, cx, cy, sc)
     for t0 in (5.0, T_END + .3):
@@ -365,7 +417,12 @@ def frame(t):
         blink = .15 if 2.0 < (t % 2.2) < 2.08 else 1
         happy = (5.1 < t < 6.4) or (7.0 < t < 8.2) or (17.0 < t < 18.4) or t > 19.5
         if 12.0 < t < 13.0: look = (0, -1)
-        punto(ctx, px, py, 92, look, blink, happy)
+        night_, day_, rain_ = wx(t)
+        mood = 'happy' if happy else 'ok'
+        if day_ > .5 and t < T_END and not (12.0 < t < 13.0): mood = 'shades'
+        if 11.9 < t < 13.0 or 3.9 < t < 4.5: mood = 'surprised'
+        if t > T_END: mood = 'happy'
+        punto2(ctx, px, py, 92, look, mood, blink)
         accessories(ctx, px, py, 92, t)
     rain_streaks(ctx, t, rain)
     particles(ctx, t, .45, 1.01, night, rain)
