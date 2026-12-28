@@ -20,13 +20,32 @@ rnd = random.Random(2812)
 
 T_CAT, T_FALL, T_REB, T_OUT = 8.2, 8.7, 12.4, 21.0
 
-# ---------- teléfono de vóxeles: marco 7×13 ----------
+# ---------- teléfono de vóxeles: cubos de media unidad, 13×27 ----------
 PH = []
-for i in range(7):
-    for j in range(13):
-        frame_ = i in (0, 6) or j in (0, 12)
-        PH.append([i - 3, j, INK if frame_ else CIELO, 'marco' if frame_ else 'pantalla',
+HEAD = mixc(INK, PIEDRA, .25); CHAT = mixc(CIELO, PIEDRA_C, .35)
+def phone_cell(c, r):
+    """Color de cada celda del teléfono, o None si va vacía (esquinas redondeadas)."""
+    if (c in (0, 12) and r in (0, 1, 25, 26)) or (c in (1, 11) and r in (0, 26)): return None
+    if c in (0, 12) or r in (0, 26) or (c in (1, 11) and r in (1, 25)): return INK          # marco delgado
+    if r == 25: return INK if 5 <= c <= 7 else HEAD                                           # isla de la cámara
+    if 22 <= r <= 24:                                                                          # encabezado del chat
+        if c == 2 and r == 23: return E                                                        # foto del contacto
+        if 4 <= c <= 7 and r == 23: return PAPEL                                               # nombre
+        if 4 <= c <= 5 and r == 22: return PIEDRA                                              # «en línea»
+        return HEAD
+    if r == 1: return INK if 4 <= c <= 8 else CHAT                                             # barra de inicio
+    if r == 2:                                                                                 # caja para escribir
+        if c == 10: return E                                                                   # botón enviar
+        return PAPEL if 1 <= c <= 9 else CHAT
+    return CHAT
+for c in range(13):
+    for r in range(27):
+        col = phone_cell(c, r)
+        if col is None: continue
+        PH.append([(c - 6)*.5, r*.5 + .25, col, 'marco' if col == INK else 'pantalla',
                    (rnd.uniform(-1, 1), rnd.uniform(.2, 1.4), rnd.uniform(-.6, .9)), rnd.uniform(-4, 4), rnd.random()*.3])
+for r in (17, 18, 20):   # botones laterales
+    PH.append([3.5, r*.5 + .25, INK, 'marco', (rnd.uniform(0, 1), rnd.uniform(.2, 1.4), rnd.uniform(-.6, .9)), rnd.uniform(-4, 4), rnd.random()*.3])
 # burbujas: (fila, ancho, lado, t_aparece)  lado -1 = cliente (Papel, izquierda), 1 = respuesta (Energía, derecha)
 BUB = [(10.4, 3, -1, 3.6), (9.2, 3, 1, 4.3), (8.0, 4, -1, 5.0), (6.8, 3, 1, 5.6), (5.6, 2, -1, 6.3), (4.4, 4, 1, 6.9),
        (3.2, 3, -1, 7.4), (2.0, 3, 1, 7.9)]
@@ -66,16 +85,16 @@ def phone_items(t, ang, cx, cy, sc):
     items = []; s = scatter(t)
     build = prog(t, .3, 2.0)
     for (i, j, col, kind, (vx, vy, vz), sp, dl) in PH:
-        u = prog(t, .3 + dl + j*.07, .9 + dl + j*.07)
+        u = prog(t, .3 + dl + j*.035, .9 + dl + j*.035)
         if u <= 0: continue
         e = eback(u)
         pos = [i, j + 14*(1 - e), 0]
         k = clamp(s*1.15 - dl)
         if k > 0:
-            pos = [i + vx*7*k, j + (vy*5 - 13 - j*.4)*k + 4*math.sin(math.pi*k)*vy, vz*6*k]
+            pos = [i + vx*7*k, j + (vy*5 - 13.5 - j*.4)*k + 4*math.sin(math.pi*k)*vy, vz*6*k]
         jit = 0
         if T_FALL - .5 < t < T_FALL: jit = .08*math.sin(t*70 + i + j)
-        items.append(N.cube_polys((pos[0] + jit, pos[1], pos[2]), .96*(.4 + .6*eout(u)), col, ang, cx, cy, sc, spin=sp*k + (1-eout(u))*sp*.5))
+        items.append(N.cube_polys((pos[0] + jit, pos[1], pos[2]), .49*(.4 + .6*eout(u)), col, ang, cx, cy, sc, spin=sp*k + (1-eout(u))*sp*.5))
     # burbujas: barras de cubos que salen de la pantalla
     for lst in (BUB, BUB2):
         for (row, w, side, t0) in lst:
@@ -85,15 +104,17 @@ def phone_items(t, ang, cx, cy, sc):
             if lst is BUB2 and t < T_REB: continue
             e = eback(u)
             col = PAPEL if side < 0 else E
-            for n in range(w):
-                x = (-2.2 + n*.75) if side < 0 else (2.2 - n*.75)
-                items.append(N.cube_polys((x, row, .55 + .35*e), .7*e, col, ang, cx, cy, sc))
+            y = 1.75 + (row - 2.0)/8.4*8.4
+            for n in range(w + 1):
+                x = (-2.5 + n*.5) if side < 0 else (2.5 - n*.5)
+                for dy in (0, .45):
+                    items.append(N.cube_polys((x, y + dy, .3 + .2*e), .45*e, col, ang, cx, cy, sc))
             if side > 0 and u >= 1:   # check de enviado
-                items.append(N.cube_polys((2.2 - w*.75, row, 1.0), .36, SAGE2 if t > t0 + .5 else PIEDRA, ang, cx, cy, sc))
+                items.append(N.cube_polys((2.5 - (w + 1)*.5, y, .45), .3, SAGE2 if t > t0 + .5 else PIEDRA, ang, cx, cy, sc))
     # cubo que bota el gato (arriba a la derecha del teléfono)
     kk = prog(t, T_CAT + .25, T_FALL + .4)
     if t < T_REB + .3:
-        cpos = (3.6 + 3*kk, 13.2 + 2*math.sin(math.pi*kk) - 16*kk*kk, 0) if kk > 0 else (3.6, 13.2, 0)
+        cpos = (2.4 + 3*kk, 14.1 + 2*math.sin(math.pi*kk) - 16*kk*kk, 0) if kk > 0 else (2.4, 14.1, 0)
         if prog(t, 1.6, 2.2) > 0: items.append(N.cube_polys(cpos, .9*eout(prog(t, 1.6, 2.2)), GOLD, ang, cx, cy, sc, spin=5*kk))
     return items
 
@@ -102,7 +123,7 @@ def cat_on_phone(ctx, t, ang, cx, cy, sc):
     k = prog(t, 6.6, 7.2) * (1 - prog(t, T_FALL - .2, T_FALL + .2))
     k2 = prog(t, T_REB + 1.6, T_REB + 2.2)
     if k > 0:
-        x, y, _ = N.project((1.8, 12.5, 0), ang, cx, cy, sc)
+        x, y, _ = N.project((.9, 13.4, 0), ang, cx, cy, sc)
         paw = math.sin(math.pi*prog(t, T_CAT, T_CAT + .5))
         ctx.save(); ctx.translate(x, y - 20*eback(k) + 40); ctx.scale(.7, .7)
         if paw > 0:
