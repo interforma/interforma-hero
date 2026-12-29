@@ -264,6 +264,19 @@ def calendar(ctx, t, ang, cx, cy, sc):
             return P((x + side*6*u*u, 11 + r*math.cos(th) + 5*u*u, .52 - r*math.sin(th) + 2.5*u))
         quad_tex(ctx, TEX[kf], fp(-4.5, 11), fp(4.5, 11), fp(-4.5, 0), 1 - prog(u, .6, 1))
 
+def calendar_outro(ctx, t, k):
+    """Cierre: el calendario chico con el 15 de octubre de 2027 marcado, sin piso, para acompañar sin tapar."""
+    if k <= 0: return
+    ang = .3*math.sin(t*.6) - .15
+    cx, cy, sc = 330, 1330 - 40*(1 - k), 40*(.6 + .4*k)
+    P = lambda p: N.project(p, ang, cx, cy, sc)[:2]
+    items = [N.cube_polys(pos, .98, col, ang, cx, cy, sc) for (pos, col, t0, o, sp) in CAL]
+    for r in RINGS: items.append(N.cube_polys(r, .7, INK, ang, cx, cy, sc))
+    draw_items(ctx, items, k)
+    quad_tex(ctx, TEX[len(PAGES) - 1], P((-4.5, 11, .52)), P((4.5, 11, .52)), P((-4.5, 0, .52)), k)
+    c = prog(t, T_OUT + 1.6, T_OUT + 2.0)
+    if c > 0: quad_tex(ctx, TEX_CIRCLED, P((-4.5, 11, .52)), P((4.5, 11, .52)), P((-4.5, 0, .52)), c*k)
+
 # ---------- mostrador de Doña Rosa ----------
 def counter_items(ang, cx, cy, sc):
     items = []
@@ -349,6 +362,7 @@ def text_layer(t, out):
         fit_text(d, (64, 250 + 20*(1 - k1)), 'La ley se movió.', 104, PAPEL, k1)
         fit_text(d, (64, 390 + 20*(1 - k2)), 'Tus datos no', 84, E, k2)
         fit_text(d, (64, 486 + 20*(1 - k2)), 'se ordenan solos.', 84, E, k2)
+        chip(d, 150, 800 + 10*(1 - k3), 'NUEVA FECHA · LEY 21.719', mixc(INK, PIEDRA, .18), PIEDRA, prog(t, T_OUT + 1.8, T_OUT + 2.3), 24, 24, 50)
         fit_text(d, (64, 1430 + 20*(1 - k3)), '¿Sabes dónde están', 56, PAPEL, k3, 'manrope', 700)
         fit_text(d, (64, 1498 + 20*(1 - k3)), 'los datos de tus clientes?', 56, PAPEL, k3, 'manrope', 700)
         fit_text(d, (64, 1640), 'Información general, no es asesoría legal.', 26, PIEDRA, k4, 'manrope', 500)
@@ -404,6 +418,7 @@ def frame(t):
         punto(ctx, px, py - 80*hop, 88, look, mood, t, blink_at(t), a_dots=prog(t, 9.9, 10.8))
     if out > 0:   # cierre en Umbra
         ctx.set_source_rgba(*INK, out); ctx.paint()
+        calendar_outro(ctx, t, eout(prog(t, T_OUT + 1.0, T_OUT + 1.6)))
         if t > T_OUT + .3:
             k = eback(prog(t, T_OUT + .3, T_OUT + .9))
             pm = 'celebra' if t > T_OUT + 2.8 else 'saluda' if t > T_OUT + 1.6 else 'atento'
