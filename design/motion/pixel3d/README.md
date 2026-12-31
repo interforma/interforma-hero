@@ -9,6 +9,8 @@ orden de pintor y luz por cara, más partículas de píxeles en varias profundid
 | `navidad_reel.py` | Reel «Punto · Navidad 2026: el clima no se decidió» (30 s): noche con nieve → 31 °C con confeti → lluvia → arcoíris → cierre de noche. |
 | `leydatos_reel.py` | Reel «Punto explica · La ley de datos se movió» (27 s): día de verano en los cerros de Viña; un calendario de vóxeles pasa del 1 de diciembre de 2026 al 15 de octubre de 2027 (Ley 21.855) y tres pasos para partir en enero con Doña Rosa. Hojas con textura en el plano del calendario (`quad_tex`) y Punto con las nueve expresiones de `src/lib/punto.ts`. Render en paralelo (`PROCS=2`). |
 | `audio_leydatos.py` | Funk liviano a 100 bpm con clavinet Karplus-Strong, efectos de hojas, campana y «pops» de tarjetas. |
+| `inventario_reel.py` | Reel «El barrio de Punto · Ep. 06: Doña Rosa y el inventario del 31» (27 s): interior de la ferretería al atardecer (ventana con cielo dorado, cerros y casas en capas), estantería de vóxeles con cajas, latas de pintura con asa y frascos de tornillos (`box_polys` para cajas con tamaño por eje), el gato bota una caja, Punto «escanea» la estantería y cada objeto queda con su visto. Cierre en Umbra con la estantería en miniatura y el chip de la fuente (SII). |
+| `audio_inventario.py` | Piano ragtime de almacén a 112 bpm (honky-tonk), contrabajo y wood-block; lápiz, caída de la caja, «pings» del barrido y caja registradora. |
 | `audio_navidad.py` | Música original por tramos del reel de Navidad, normalizar a -14 LUFS al codificar. |
 
 ## Requisitos
