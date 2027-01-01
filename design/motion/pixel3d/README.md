@@ -11,6 +11,8 @@ orden de pintor y luz por cara, más partículas de píxeles en varias profundid
 | `audio_leydatos.py` | Funk liviano a 100 bpm con clavinet Karplus-Strong, efectos de hojas, campana y «pops» de tarjetas. |
 | `inventario_reel.py` | Reel «El barrio de Punto · Ep. 06: Doña Rosa y el inventario del 31» (27 s): interior de la ferretería al atardecer (ventana con cielo dorado, cerros y casas en capas), estantería de vóxeles con cajas, latas de pintura con asa y frascos de tornillos (`box_polys` para cajas con tamaño por eje), el gato bota una caja, Punto «escanea» la estantería y cada objeto queda con su visto. Cierre en Umbra con la estantería en miniatura y el chip de la fuente (SII). |
 | `audio_inventario.py` | Piano ragtime de almacén a 112 bpm (honky-tonk), contrabajo y wood-block; lápiz, caída de la caja, «pings» del barrido y caja registradora. |
+| `honorarios_reel.py` | Reel «Punto explica · Boletas de honorarios: desde hoy se retiene 16%» (27 s): mañana del 1 de enero con neblina en la calle del barrio (cerros y casas en capas, local con la cortina abajo, tienda de ropa de Fer con toldo, confeti de anoche en la vereda). Calculadora de vóxeles con pantalla LCD en textura, panel solar y teclas con relieve y signo (se hunden al presionarlas): 15,25% → 16% → $160.000 → 17% (2028, cuando el gato pisa una tecla). Tres pasos; cierre en Umbra con la calculadora en miniatura y el chip de la fuente (SII · Ley 21.133). |
+| `audio_honorarios.py` | Vals de mañana en 3/4 a 150 bpm con arpa pulsada (Karplus-Strong), flauta con vibrato y contrabajo; «bips» de teclas, campanita en cada cambio de número, maullido y arpegio de cierre. |
 | `audio_navidad.py` | Música original por tramos del reel de Navidad, normalizar a -14 LUFS al codificar. |
 
 ## Requisitos
